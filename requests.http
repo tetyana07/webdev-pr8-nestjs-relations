@@ -1,0 +1,34 @@
+@host = http://localhost:3000
+
+### 1. Створити бренд
+# @name brand
+POST {{host}}/brands
+Content-Type: application/json
+
+{
+  "name": "TechCorp"
+}
+
+### 2. Створити товар з брендом і особливостями
+# @name gadget
+POST {{host}}/gadgets
+Content-Type: application/json
+
+{
+  "title": "Флагманський смартфон",
+  "price": 39999,
+  "warrantyMonths": 24,
+  "cpu": "A17",
+  "ramGb": 8,
+  "brandId": "{{brand.response.body.id}}",
+  "features": ["5G", "OLED 120Hz"]
+}
+
+### 3. Товар з вкладеним брендом
+GET {{host}}/gadgets/{{gadget.response.body.id}}
+
+### 4. Фільтрація за особливістю
+GET {{host}}/gadgets?feature=5G
+
+### 5. Список товарів з брендами й особливостями
+GET {{host}}/gadgets
